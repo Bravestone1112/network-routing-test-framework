@@ -1,0 +1,15 @@
+hostname {{ router_name }}
+password zebra
+enable password zebra
+log file /tmp/network-routing-test-framework/{{ router_name }}-bgpd.log
+!
+router bgp {{ local_as }}
+ bgp router-id {{ router_id }}
+{% for neighbor in neighbors %}
+ neighbor {{ neighbor.address }} remote-as {{ neighbor.remote_as }}
+{% endfor %}
+{% for network in networks %}
+ network {{ network }}
+{% endfor %}
+!
+line vty

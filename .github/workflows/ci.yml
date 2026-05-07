@@ -1,0 +1,40 @@
+name: Routing Framework CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Install Linux networking tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y iproute2 iputils-ping tcpdump frr frr-pythontools
+
+      - name: Run unit and collection tests
+        run: pytest -q --html=artifacts/reports/pytest-report.html --self-contained-html
+
+      - name: Upload test artifacts
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: routing-framework-artifacts
+          path: |
+            artifacts/reports/
+            artifacts/logs/
+            artifacts/pcaps/

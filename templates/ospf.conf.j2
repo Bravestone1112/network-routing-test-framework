@@ -1,0 +1,18 @@
+hostname {{ router_name }}
+password zebra
+enable password zebra
+log file /tmp/network-routing-test-framework/{{ router_name }}-ospfd.log
+!
+interface lo
+ ip ospf passive
+!
+router ospf
+ ospf router-id {{ router_id }}
+{% for network in networks %}
+ network {{ network.prefix }} area {{ network.area }}
+{% endfor %}
+{% for interface in passive_interfaces %}
+ passive-interface {{ interface }}
+{% endfor %}
+!
+line vty

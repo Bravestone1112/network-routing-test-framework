@@ -1,0 +1,13 @@
+__pycache__/
+.pytest_cache/
+pytest-cache-files-*/
+.venv/
+*.pyc
+*.pyo
+*.pcap
+artifacts/logs/*
+artifacts/pcaps/*
+artifacts/reports/*
+!artifacts/logs/.gitkeep
+!artifacts/pcaps/.gitkeep
+!artifacts/reports/.gitkeep
